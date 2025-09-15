@@ -1,0 +1,49 @@
+file,column,type,description
+customers.csv,customer_id,int,Unique customer identifier
+customers.csv,signup_date,date (YYYY-MM-DD),First active month (aligned to month-end in panel)
+customers.csv,plan_tier_initial,"category {Basic, Pro, Enterprise}",Plan at signup
+customers.csv,region,"category {NA, EU, LatAm, APAC}",Geography
+customers.csv,acquisition_channel,"category {Ads, SEO, Referral, Outbound, Partnership}",Acquisition source
+customers.csv,industry,category,Customer industry segment
+customers.csv,company_size,"category {'1-10','11-50','51-200','201-1000','1000+'}",Employee count band
+customers.csv,base_price,float (USD),List price implied by plan at signup
+customers.csv,price_sensitivity,"float [0,1]",Latent trait; higher → discounts matter more & payment failures more likely
+customers.csv,support_need,"float [0,1]",Latent trait; higher → more tickets; support helps more
+customers.csv,engagement_propensity,"float [0,1]",Latent trait; higher → more organic usage/lower churn
+interventions_lookup.csv,intervention,"category {None, EmailNudge, Discount10, Discount30, PrioritySupport, AccountManagerCall}",Type of action taken in a month
+interventions_lookup.csv,approx_cost,float (USD),Rough cost to deliver the intervention for that month
+interventions_lookup.csv,description,text,Human description
+churn_timeseries.csv,customer_id,int,Join key to customers.csv
+churn_timeseries.csv,period,date (month-end),Monthly snapshot timestamp
+churn_timeseries.csv,months_since_signup,int ≥0,Tenure in months at snapshot
+churn_timeseries.csv,plan_tier,"category {Basic, Pro, Enterprise}",Current plan (may upgrade/downgrade)
+churn_timeseries.csv,region,category,Carried from customers.csv
+churn_timeseries.csv,industry,category,Carried from customers.csv
+churn_timeseries.csv,company_size,category,Carried from customers.csv
+churn_timeseries.csv,acquisition_channel,category,Carried from customers.csv
+churn_timeseries.csv,base_price,float (USD),List price for current plan
+churn_timeseries.csv,discount_pct,"float ∈ {0, 0.10, 0.30}",Promo/discount in the month (incl. intervention overrides)
+churn_timeseries.csv,price_paid,float (USD),base_price × (1 - discount_pct)
+churn_timeseries.csv,sessions,int ≥0,Session count (usage)
+churn_timeseries.csv,active_days,"int [0,30]",Days active in the month
+churn_timeseries.csv,time_in_app_minutes,float ≥0,Approx total minutes in product
+churn_timeseries.csv,feature_a_actions,int ≥0,Product feature A usage
+churn_timeseries.csv,feature_b_actions,int ≥0,Product feature B usage
+churn_timeseries.csv,feature_c_actions,int ≥0,Product feature C usage
+churn_timeseries.csv,support_tickets,int ≥0,Tickets opened in the month
+churn_timeseries.csv,failed_payments,"binary {0,1}",Payment failure indicator this month
+churn_timeseries.csv,days_since_last_login,int ≥0,Heuristic inverse activity signal
+churn_timeseries.csv,nps,"int [-100,100]",Net Promoter Score proxy (synthetic)
+churn_timeseries.csv,csat,"float [1,5]",Customer satisfaction proxy (synthetic)
+churn_timeseries.csv,contract_term,"category {'Monthly','Annual'}",Billing term flavor
+churn_timeseries.csv,auto_renew,"binary {0,1}",Account on auto-renewal
+churn_timeseries.csv,assigned_intervention,category,Action delivered this month
+churn_timeseries.csv,intervention_cost,float (USD),Cost of assigned_intervention (from lookup)
+churn_timeseries.csv,baseline_churn_hazard,"float [0,1]",Pre-intervention monthly churn hazard (latent; DO NOT use in production models)
+churn_timeseries.csv,churn_hazard_after_intervention,"float [0,1]",Post-intervention hazard (latent; DO NOT use in models)
+churn_timeseries.csv,is_active,"binary {0,1}",Active status at end of month (0 after first churn)
+churn_timeseries.csv,churned_this_month,"binary {0,1}",Event indicator realized this month
+churn_timeseries.csv,churned_next_month,"binary {0,1}",Label for next-month churn (target for classifier)
+churn_timeseries.csv,revenue_this_month,float ≥0 (USD),Realized revenue this month (0 if inactive)
+churn_timeseries.csv,revenue_next_3m,float ≥0 (USD),Sum of revenue for months t+1..t+3 (target for short-horizon value)
+churn_timeseries.csv,revenue_next_6m,float ≥0 (USD),Sum of revenue for months t+1..t+6 (target for LTV)

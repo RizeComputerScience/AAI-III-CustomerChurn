@@ -1,0 +1,7 @@
+intervention,approx_cost,description
+None,0.0,No intervention applied
+EmailNudge,0.2,Automated lifecycle email nudges to re-engage
+Discount10,1.0,10% discount applied this month
+Discount30,3.0,30% discount applied this month
+PrioritySupport,8.0,Route to priority support queue with SLA
+AccountManagerCall,15.0,High-touch outbound call from AM/CSM
